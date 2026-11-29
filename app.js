@@ -275,3 +275,23 @@ initializeContrast();
 
 
 
+
+window.AppAccount.init({
+  appId: "huecraft",
+  label: "saved palettes",
+  storageKey: STORAGE_KEY,
+  readState: () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw === null ? null : JSON.parse(raw);
+    } catch { return null; }
+  },
+  hasLocalData: (value) => Array.isArray(value) && value.length > 0,
+  writeState: (value) => {
+    state.saved = Array.isArray(value) ? value : [];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
+    renderSaved();
+  },
+  headerSelector: ".topbar",
+  beforeSelector: ".top-link"
+});
